@@ -97,7 +97,7 @@ Every command has its own `--help`, and takes `--json`, `--yes`, `--verbose` and
 Outside a project (a catalog's or an item's CI), activate the store globally and run its commands directly, at a pinned version:
 
 ```text
-dart pub global activate just_asset_store 0.4.0
+dart pub global activate just_asset_store 0.4.1
 dart pub global run just_asset_store:just_plugin store index check .
 ```
 

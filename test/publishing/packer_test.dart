@@ -68,6 +68,28 @@ void main() {
       );
     });
 
+    test("leaves out what is for the package's developers", () {
+      final r = Packer.pack(
+        packageFolder(
+          TestItem('field_kit', kind: ItemKind.kit),
+          extra: {
+            'tool/plants.py': 'print()',
+            'test/a_test.dart': 'void main() {}',
+            'plants/weeds.jmodel': 'a\r\nb',
+            'people/body.jcl': 'a\r\nb',
+          },
+        ),
+      );
+      final files = {
+        for (final f in ZipArchive.read(r.bytes).files) f.path: f.size,
+      };
+      expect(files.keys, isNot(contains(startsWith('tool/'))));
+      expect(files.keys, isNot(contains(startsWith('test/'))));
+      // Binary: no line endings are changed in them.
+      expect(files['plants/weeds.jmodel'], 4);
+      expect(files['people/body.jcl'], 4);
+    });
+
     test('refuses what the installer would refuse', () {
       expect(
         () => Packer.pack(

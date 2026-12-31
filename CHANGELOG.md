@@ -1,5 +1,17 @@
 # Changelog
 
+## 0.4.1
+
+Kits can bring 3-D models and characters.
+
+### Added
+
+- Packages may hold `.jmodel` files, the engine's cooked 3-D models, and `.jcl` files, the pieces of a character library. An older store refuses a package that has them.
+
+### Changed
+
+- `just store pack` leaves out a package's `tool/` folder, as it does `test/` and `doc/`. A package that had one could not be packed. An archive holding a `tool/` folder is still refused.
+
 ## 0.4.0
 
 Every plugin says which engine and editor versions it works with, and the store installs it only where both fit — in the editor and from `just store` alike. Requires just_core_cli ^0.3.0 (tool set 2026.11.2).

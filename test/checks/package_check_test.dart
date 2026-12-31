@@ -201,6 +201,22 @@ void main() {
     );
   });
 
+  test('cooked models and character libraries may be in a package', () {
+    final files = check(
+      kit,
+      change: (f) {
+        f['plants/weeds.jmodel'] = [1];
+        f['people/body.jcl'] = [1];
+      },
+    ).files;
+    expect(files.keys, containsAll(['plants/weeds.jmodel', 'people/body.jcl']));
+    // Where they were made is not the package's business.
+    expect(
+      () => check(kit, change: (f) => f['tool/plants.jmodel'] = [1]),
+      refused('tool/'),
+    );
+  });
+
   test('no file too deep for Windows once installed', () {
     // `packages/characters/just_art_knight/` is 37 characters: 123 more
     // reach the limit, 124 pass it.

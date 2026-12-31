@@ -125,6 +125,9 @@ abstract final class PackageCheck {
     'wav', 'mp3', 'ogg', 'flac', 'm4a', // sound
     'ttf', 'otf', 'ttc', // fonts
     'glsl', 'frag', 'vert', 'yarn', // shaders, dialogue
+    // Data only the engine's and the character kit's own readers open: a
+    // cooked 3-D model, and a piece of a character library.
+    'jmodel', 'jcl',
   };
 
   /// File names without an extension a package may hold at its root.

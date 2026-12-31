@@ -94,7 +94,7 @@ abstract final class Packer {
   /// Top-level folders a package archive leaves out: they are for its
   /// developers, not its users.
   static const Set<String> skippedFolders = {
-    'test', 'example', 'integration_test', 'doc', 'coverage', //
+    'test', 'example', 'integration_test', 'doc', 'coverage', 'tool', //
   };
 
   /// Packs [folder] (a package with a `just_store.json`) into an archive
